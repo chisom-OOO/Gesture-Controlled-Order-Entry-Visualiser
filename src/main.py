@@ -47,7 +47,11 @@ def run():
             cv2.putText(frame, f'Gesture: {gesture.upper()}', (10, 40),
                         cv2.FONT_HERSHEY_SIMPLEX, 1, colour, 2)
 
+<<<<<<< HEAD
             cv2.putText(frame, f'Latency: {latency_ms:.1f} ms', (10, 80),
+=======
+            cv2.putText(frame, f'Latency: {latency_ms:.1f} ms', (10, 400),
+>>>>>>> eb16178 (Switch price feed to BTC-USD, add latency benchmarking, fix entry price display)
                         cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255,255,0), 2)
 
             frame_count += 1
@@ -71,8 +75,11 @@ def run():
         print(f"avg: {avg:.2f} ms | p50: {p50:.2f} ms | p95: {p95:.2f} ms | p99: {p99:.2f} ms")
         print(f"min: {data[0]:.2f} ms | max: {data[-1]:.2f} ms")
 
+<<<<<<< HEAD
 if __name__ == "__main__":
     run()
 
+=======
+>>>>>>> eb16178 (Switch price feed to BTC-USD, add latency benchmarking, fix entry price display)
 if __name__ == "__main__":
     run()

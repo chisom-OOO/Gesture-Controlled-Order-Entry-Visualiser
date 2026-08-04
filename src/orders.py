@@ -17,7 +17,7 @@ def get_price():
     now = time.time()
     if now - _last_fetch > 30:
         try:
-            ticker = yf.Ticker("ZS=F")
+            ticker = yf.Ticker("BTC-USD")
             data = ticker.history(period="1d", interval="1m")
             _cached_price = round(data['Close'].iloc[-1], 2)
             _last_fetch = now
