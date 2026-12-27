@@ -6,7 +6,7 @@ A real-time order entry system controlled by hand gestures, built with Python, O
 - Uses your webcam to detect hand gestures in real time
 - Pinch → go Long | Spread → go Short
 - Tracks position state, entry price, unrealised P&L and realised P&L
-- Pulls live Bitcoin (BTC-USD) prices from Yahoo Finance, refreshed every 30 seconds
+- Pulls live Bitcoin (BTC-USD) prices from Yahoo Finance, refreshed in the background every 5 seconds
 - Measures how long each frame takes to go from image to signal, and prints the average, p50, p95 and p99 when you quit
 
 ## Architecture
