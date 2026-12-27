@@ -1,5 +1,6 @@
 import yfinance as yf
 from datetime import datetime
+import threading
 import time
 
 gesture_counter = 0
@@ -9,20 +10,28 @@ realised_pnl=0
 
 position = 'flat'
 trade_log = []
+PRICE_REFRESH_SECONDS = 5
 _cached_price = 0
-_last_fetch = 0
+_feed_started = False
+
+def _price_feed():
+    # runs in the background so a slow download never freezes the video
+    global _cached_price
+    while True:
+        try:
+            data = yf.Ticker("BTC-USD").history(period="1d", interval="1m")
+            _cached_price = round(float(data['Close'].iloc[-1]), 2)
+        except Exception:
+            pass  # keep the last good price and try again
+        time.sleep(PRICE_REFRESH_SECONDS)
+
+def start_price_feed():
+    global _feed_started
+    if not _feed_started:
+        _feed_started = True
+        threading.Thread(target=_price_feed, daemon=True).start()
 
 def get_price():
-    global _cached_price, _last_fetch
-    now = time.time()
-    if now - _last_fetch > 30:
-        try:
-            ticker = yf.Ticker("BTC-USD")
-            data = ticker.history(period="1d", interval="1m")
-            _cached_price = round(data['Close'].iloc[-1], 2)
-            _last_fetch = now
-        except:
-            pass
     return _cached_price
 
 def update_position(gesture):
@@ -38,6 +47,10 @@ def update_position(gesture):
         return
     gesture_counter = 0
 
+    price = get_price()
+    if price == 0:
+        return  # no price yet, so don't trade
+
     prev_position = position
 
     if gesture == "pinch" and position == "flat":
@@ -50,7 +63,6 @@ def update_position(gesture):
         position = 'flat'
 
     if position != prev_position:
-        price = get_price()
         global realised_pnl
         if prev_position == 'long':
             realised_pnl += price - trade_log[-1]['price'] if trade_log else 0
