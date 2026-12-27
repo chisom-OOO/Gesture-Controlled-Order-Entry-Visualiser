@@ -5,18 +5,17 @@ from collections import deque
 import mediapipe as mp
 from gesture import detect_gesture
 from display import draw_overlay
-from orders import get_position, get_realised_pnl, get_entry_price, update_position, get_trade_log, get_price
+from orders import get_position, get_realised_pnl, get_entry_price, update_position, get_trade_log, get_price, start_price_feed
 
 mp_hands = mp.solutions.hands
 mp_draw = mp.solutions.drawing_utils
 
 def run():
+    start_price_feed()
     cap = cv2.VideoCapture(0)
     latencies = deque(maxlen=500)  # bigger window = more stable percentile estimates
 
     with mp_hands.Hands(max_num_hands=1, min_detection_confidence=0.7) as hands:
-        frame_count = 0
-        current_price = 0
         while cap.isOpened():
             success, frame = cap.read()
             if not success:
@@ -50,9 +49,7 @@ def run():
             cv2.putText(frame, f'Latency: {latency_ms:.1f} ms', (10, 400),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255,255,0), 2)
 
-            frame_count += 1
-            if frame_count % 60 == 0 or current_price == 0:
-                current_price = get_price()
+            current_price = get_price()
             entry_price = get_entry_price()
             position = get_position()
             frame = draw_overlay(frame, position, entry_price, current_price, get_realised_pnl())
