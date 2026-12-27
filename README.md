@@ -1,4 +1,3 @@
-# Gesture-Controlled-Order-Entry-Visualiser
 # Gesture Controlled Order Entry Visualiser
 
 A real-time order entry system controlled by hand gestures, built with Python, OpenCV and MediaPipe.
@@ -7,7 +6,8 @@ A real-time order entry system controlled by hand gestures, built with Python, O
 - Uses your webcam to detect hand gestures in real time
 - Pinch → go Long | Spread → go Short
 - Tracks position state, entry price, unrealised P&L and realised P&L
-- Pulls live Silver Futures (SI=F) prices from Yahoo Finance
+- Pulls live Bitcoin (BTC-USD) prices from Yahoo Finance, refreshed every 30 seconds
+- Measures how long each frame takes to go from image to signal, and prints the average, p50, p95 and p99 when you quit
 
 ## Architecture
 - `gesture.py` — MediaPipe hand tracking and gesture detection
@@ -19,10 +19,14 @@ A real-time order entry system controlled by hand gestures, built with Python, O
 Python, OpenCV, MediaPipe, yfinance
 
 ## How to run
+Needs a webcam and Python 3.9 to 3.12 (the pinned MediaPipe version has no build for 3.13).
+
 ```bash
 pip install -r requirements.txt
 python src/main.py
 ```
+
+Hold a gesture for about 15 frames to trade. Pinch opens a long or closes a short; spread opens a short or closes a long. Press `q` to quit. All trades are simulated.
 
 ## Quant relevance
 The architecture mirrors a production execution system signal detection, state management, execution logging, and real-time P&L tracking are the four core components of any trading system.
